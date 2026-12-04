@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recommend an Anime | Anime Verse</title>
+  <!-- Load the shared site styles for this page. -->
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+<!-- Background video and overlay keep the page content readable. -->
+<video class="bg-video" autoplay muted loop>
+  <source src="https://motionbgs.com/media/9696/sung-jinwoo-dark-aura.960x540.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<!-- Main navigation links to the site's other pages. -->
+<div class="navbar">
+  <div class="logo">Anime<span>Verse</span></div>
+  <div class="menu">
+    <a href="../wen.html">Home</a>
+    <a href="anime.html">Anime</a>
+    <a href="characters.html">Characters</a>
+    <a href="about.html">About</a>
+    <a href="recommend.html" class="active">Recommend</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+<!-- Collect the visitor's name, anime rating, and comment. -->
+<form class="form-card" id="recommend-form" action="../recommend" method="post">
+  <h2>⭐ Recommend an Anime</h2>
+
+  <!-- The name field is required to identify who made the recommendation. -->
+  <label for="name">Your Name:</label>
+  <input id="name" type="text" name="name" placeholder="Enter your name..." required>
+
+  <!-- Choose an anime from the available options. -->
+  <label for="anime">Favorite Anime:</label>
+  <select id="anime" name="anime">
+    <option>That Time I Got Reincarnated as a Slime</option>
+    <option>Attack on Titan</option>
+    <option>Demon Slayer</option>
+    <option>Jujutsu Kaisen</option>
+    <option>Other</option>
+  </select>
+
+  <!-- Select a star rating for the chosen anime. -->
+  <label for="rating">Your Rating:</label>
+  <select id="rating" name="rating">
+    <option>⭐⭐⭐⭐⭐</option>
+    <option>⭐⭐⭐⭐</option>
+    <option>⭐⭐⭐</option>
+    <option>⭐⭐</option>
+    <option>⭐</option>
+  </select>
+
+  <!-- Require a comment and limit it to the database's 2,000-character limit. -->
+  <label for="why">Your comment: Why do you recommend it?</label>
+  <textarea id="why" name="why" maxlength="2000" placeholder="Share your thoughts..." required></textarea>
+
+  <!-- Submit the recommendation; the status line reports save or load errors. -->
+  <button id="submit-recommendation" type="submit" class="btn">Submit</button>
+  <p id="storage-status" role="status" aria-live="polite"></p>
+</form>
+
+<!-- Display recommendations with a delete control for each saved entry. -->
+<section class="form-card saved-recommendations" aria-labelledby="saved-title">
+  <h2 id="saved-title">Community Recommendations</h2>
+  <p>See what other fans recommend and why.</p>
+  <div id="recommendation-list"><!-- SAVED_RECOMMENDATIONS --></div>
+</section>
+
+<script>
+  (() => {
+    // Find the page elements used by the storage and display functions.
+    const form = document.getElementById("recommend-form");
+    const list = document.getElementById("recommendation-list");
+    const status = document.getElementById("storage-status");
+    const storageKey = "anime-verse-recommendations";
+
+    // The Java server handles submissions itself at this address using SQLite.
+    const serverEndpoint = location.protocol !== "file:"
+      && location.hostname === "127.0.0.1"
+      && location.port === "8080";
+
+    // Keep the normal form POST when the SQLite server is serving this page.
+    if (serverEndpoint) return;
+
+    // Read the saved JSON list from localStorage, or return an empty list.
+    function readRecommendations() {
+      const saved = localStorage.getItem(storageKey);
+      if (saved === null) return [];
+
+      const recommendations = JSON.parse(saved);
+      if (!Array.isArray(recommendations)) {
+        throw new Error("Saved recommendations have an invalid format.");
+      }
+      return recommendations;
+    }
+
+    // Rebuild the visible list using text nodes so comments display as plain text.
+    function renderRecommendations(recommendations) {
+      list.replaceChildren();
+      if (recommendations.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "No recommendations yet. Be the first to share one!";
+        list.appendChild(emptyMessage);
+        return;
+      }
+
+      const items = document.createElement("ul");
+      recommendations.forEach((recommendation, index) => {
+        const item = document.createElement("li");
+        const title = document.createElement("strong");
+        title.textContent = recommendation.anime;
+        item.append(title, document.createTextNode(
+          ` (${recommendation.rating}) - recommended by ${recommendation.name}`
+        ));
+
+        const comment = document.createElement("p");
+        comment.textContent = recommendation.why;
+        item.appendChild(comment);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-recommendation";
+        deleteButton.dataset.deleteIndex = String(index);
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute("aria-label", `Delete comment by ${recommendation.name}`);
+        item.appendChild(deleteButton);
+        items.appendChild(item);
+      });
+      list.appendChild(items);
+    }
+
+    // Load and display saved entries when the page opens.
+    try {
+      renderRecommendations(readRecommendations());
+    } catch (error) {
+      status.textContent = `Could not load saved recommendations: ${error.message}`;
+      form.addEventListener("submit", (event) => event.preventDefault());
+      return;
+    }
+
+    // Remove the selected item from localStorage and refresh the visible list.
+    list.addEventListener("click", (event) => {
+      const deleteButton = event.target.closest("[data-delete-index]");
+      if (!deleteButton) return;
+
+      const index = Number(deleteButton.dataset.deleteIndex);
+      try {
+        const recommendations = readRecommendations();
+        if (!Number.isInteger(index) || index < 0 || index >= recommendations.length) return;
+        recommendations.splice(index, 1);
+        localStorage.setItem(storageKey, JSON.stringify(recommendations));
+        renderRecommendations(recommendations);
+        status.textContent = "Comment deleted.";
+      } catch (error) {
+        status.textContent = `Could not delete the comment: ${error.message}`;
+      }
+    });
+
+    // Save each new entry locally, refresh the list, and clear the form.
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const recommendation = {
+        name: form.elements.name.value.trim(),
+        anime: form.elements.anime.value,
+        rating: form.elements.rating.value,
+        why: form.elements.why.value.trim()
+      };
+
+      try {
+        const recommendations = readRecommendations();
+        recommendations.unshift(recommendation);
+        localStorage.setItem(storageKey, JSON.stringify(recommendations));
+        renderRecommendations(recommendations);
+        form.reset();
+        status.textContent = "Recommendation saved.";
+      } catch (error) {
+        status.textContent = `Could not save your recommendation: ${error.message}`;
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

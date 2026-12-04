@@ -1,0 +1,402 @@
+/* ==========================================================
+   styles.css - Styling for the "About Us" page
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. VARIABLES
+   Stores the color palette in one place. Change a value here
+   and it updates everywhere the variable is used with var().
+   ---------------------------------------------------------- */
+:root {
+  --bg1: #0f0c29;      /* dark navy, used in the background gradient */
+  --bg2: #302b63;      /* deep purple, used in the background gradient */
+  --bg3: #24243e;      /* dark slate, used in the background gradient */
+  --accent: #7c5cff;   /* main purple accent (buttons, glows, gradients) */
+  --accent2: #00d4ff;  /* cyan accent (roles, hover borders, gradients) */
+  --text: #f1f1f8;     /* main light text color */
+  --muted: #b6b6d0;    /* softer gray-purple for paragraphs and links */
+}
+
+
+/* ----------------------------------------------------------
+   2. RESET & BASE
+   Removes the browser's default spacing so every element
+   starts from the same baseline, and sets page-wide behavior.
+   ---------------------------------------------------------- */
+
+/* Removes default margins/padding; box-sizing makes width
+   include padding and border, so layouts are easier to size. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Makes clicking in-page links scroll smoothly instead of jumping. */
+html { scroll-behavior: smooth; }
+
+/* Page-wide font, text color, and the animated gradient background. */
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, 'Times New Roman', Times, serif ; /* font stack with fallbacks */
+  color: var(--text);
+  min-height: 100vh;       /* page is at least as tall as the screen */
+  overflow-x: hidden;      /* prevents sideways scrolling from the glowing orbs */
+
+  /* CSS background: a diagonal gradient across four colors */
+  background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), #1b1464);
+  background-size: 400% 400%;                  /* oversized so there is room to slide */
+  animation: gradientShift 18s ease infinite;  /* slowly moves the gradient forever */
+  position: relative;
+}
+
+
+/* ----------------------------------------------------------
+   3. BACKGROUND DECORATIONS (pure CSS, no images)
+   ---------------------------------------------------------- */
+
+/* Faint grid pattern laid over the whole screen. It is made
+   from two thin gradient lines (horizontal + vertical) repeated. */
+body::before {
+  content: "";
+  position: fixed;                 /* stays in place while scrolling */
+  inset: 0;                        /* stretches to cover the full screen */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),        /* horizontal lines */
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); /* vertical lines */
+  background-size: 48px 48px;      /* size of each grid square */
+  pointer-events: none;            /* lets clicks pass through to the page */
+  z-index: 0;                      /* sits behind the content */
+}
+
+/* Shared style for the three glowing blobs of color. */
+.orb {
+  position: fixed;
+  border-radius: 50%;              /* turns the square into a circle */
+  filter: blur(70px);              /* softens it into a glow */
+  opacity: 0.55;
+  z-index: 0;                      /* behind the content */
+  animation: float 14s ease-in-out infinite;  /* gentle drifting motion */
+}
+/* Each orb gets its own size, color, position and animation timing. */
+.orb.one   { width: 340px; height: 340px; background: var(--accent);  top: -80px;  left: -80px; }
+.orb.two   { width: 300px; height: 300px; background: var(--accent2); bottom: -60px; right: -60px; animation-delay: -5s; }
+.orb.three { width: 220px; height: 220px; background: #ff4fa3; top: 45%; left: 55%; animation-delay: -9s; opacity: 0.3; }
+
+
+/* ----------------------------------------------------------
+   4. ANIMATIONS (keyframes)
+   Define the movements that are used by the animation property.
+   ---------------------------------------------------------- */
+
+/* Slides the background gradient left and right, then back. */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Makes the orbs drift around and slightly grow and shrink. */
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, -30px) scale(1.1); }
+  66%      { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* Fades an element in while moving it up 30px (page-load effect). */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ----------------------------------------------------------
+   5. LAYOUT CONTAINER
+   Keeps the main content centered and a readable width.
+   ---------------------------------------------------------- */
+.container {
+  position: relative;
+  z-index: 1;            /* sits above the background decorations */
+  max-width: 1050px;     /* content never gets wider than this */
+  margin: 0 auto;        /* centers it horizontally */
+  padding: 0 24px;       /* side spacing on small screens */
+}
+
+
+/* ----------------------------------------------------------
+   6. NAVIGATION BAR
+   Top bar with the logo on the left and links on the right.
+   ---------------------------------------------------------- */
+nav {
+  position: relative;
+  z-index: 2;
+  display: flex;                    /* puts logo and links on one row */
+  justify-content: space-between;   /* logo left, links right */
+  align-items: center;              /* vertically centers both */
+  padding: 24px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Logo text with a gradient color effect. */
+.logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;  /* clips the gradient to the letters... */
+  background-clip: text;
+  color: transparent;             /* ...so the gradient shows through the text */
+}
+
+/* Lays the menu links in a horizontal row and removes bullets. */
+nav ul { display: flex; gap: 24px; list-style: none; }
+
+/* Link appearance: muted by default. */
+nav a {
+  color: var(--muted);
+  text-decoration: none;          /* removes the underline */
+  font-size: 0.95rem;
+  transition: color 0.2s;         /* smooth color change on hover */
+}
+
+/* Hovered link and the current page ("About Us") turn white. */
+nav a:hover, nav a.active { color: #fff; }
+
+
+/* ----------------------------------------------------------
+   7. HERO SECTION
+   The big intro at the top: badge, title and short description.
+   ---------------------------------------------------------- */
+header.hero {
+  text-align: center;
+  padding: 70px 0 50px;
+  animation: fadeUp 0.9s ease both;   /* fades in when the page loads */
+}
+
+/* Small pill-shaped label ("About Us"). */
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 999px;               /* fully rounded pill shape */
+  font-size: 0.8rem;
+  letter-spacing: 2px;                /* spaces out the letters */
+  text-transform: uppercase;
+  color: var(--accent2);
+  background: rgba(255,255,255,0.05);
+  margin-bottom: 20px;
+}
+
+/* Main headline; clamp() makes it scale with screen width
+   between a minimum (2.2rem) and a maximum (4rem). */
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+/* Highlighted part of the headline with gradient text. */
+.hero h1 span {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Intro paragraph under the headline. */
+.hero p {
+  max-width: 600px;      /* keeps lines short and readable */
+  margin: 0 auto;        /* centers the paragraph */
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;      /* comfortable spacing between lines */
+}
+
+
+/* ----------------------------------------------------------
+   8. TEAM SECTION & CARDS
+   Holds the two profile cards (developer and co-developer).
+   ---------------------------------------------------------- */
+
+/* Responsive grid: cards sit side by side on wide screens and
+   stack automatically when there is not enough room (300px min). */
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;                  /* space between the cards */
+  padding: 30px 0 70px;
+}
+
+/* A single profile card with a frosted-glass look. */
+.card {
+  background: rgba(255, 255, 255, 0.07);   /* see-through white */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;                     /* rounded corners */
+  padding: 40px 32px;
+  text-align: center;
+  backdrop-filter: blur(16px);             /* blurs whatever is behind the card */
+  -webkit-backdrop-filter: blur(16px);     /* Safari support */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);   /* soft drop shadow */
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  animation: fadeUp 0.9s ease both;        /* fade-in on load */
+}
+
+/* Delays the second card so the cards appear one after another. */
+.card:nth-child(2) { animation-delay: 0.2s; }
+
+/* Hover effect: card lifts up and glows. */
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent2);
+  box-shadow: 0 30px 60px rgba(124, 92, 255, 0.35);
+}
+
+/* Round profile picture placeholder showing initials.
+   Replace the text with an <img> to use a real photo. */
+.avatar {
+  width: 250px;
+  height: 250px;
+  margin: 0 auto 22px;
+  border-radius: 50%;                      /* makes it a circle */
+  display: grid;
+  place-items: center;                     /* centers the initials */
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.08), 0 0 35px rgba(124,92,255,0.6); /* ring + glow */
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Gives the co-developer's avatar a pink-purple color scheme
+   so the two people look distinct. */
+.card.co .avatar {
+  background: linear-gradient(135deg, #ff4fa3, var(--accent));
+  box-shadow: 0 0 0 6px rgba(255,255,255,0.08), 0 0 35px rgba(255,79,163,0.55);
+}
+
+/* Person's name. */
+.card h2 { font-size: 1.6rem; margin-bottom: 6px; }
+
+/* Job title label under the name (e.g. "Lead Developer"). */
+.role {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 18px;
+}
+
+/* Short bio text inside each card. */
+.card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.4rem;
+  margin-bottom: 22px;
+}
+
+/* Row of skill tags; wraps onto a new line if it runs out of space. */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+/* Each individual skill tag (small rounded pill). */
+.skills span {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Container for the GitHub / Email buttons. */
+.links { display: flex; justify-content: center; gap: 12px; }
+
+/* Filled gradient button style. */
+.links a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 9px 20px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+/* "Ghost" button variant: transparent with only an outline. */
+.links a.ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Button hover: slightly bigger and a bit transparent. */
+.links a:hover { transform: scale(1.06); opacity: 0.92; }
+
+
+/* ----------------------------------------------------------
+   9. MISSION SECTION
+   A wide glass-style box with the team's mission statement.
+   ---------------------------------------------------------- */
+.mission {
+  text-align: center;
+  padding: 50px 30px;
+  margin-bottom: 60px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Mission heading. */
+.mission h3 { font-size: 1.6rem; margin-bottom: 14px; }
+
+/* Mission paragraph, kept to a readable width and centered. */
+.mission p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+
+/* ----------------------------------------------------------
+   10. FOOTER
+   Copyright line at the bottom of the page.
+   ---------------------------------------------------------- */
+footer {
+  position: relative;
+  z-index: 1;               /* stays above the background decorations */
+  text-align: center;
+  padding: 30px 20px 40px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+
+/* ----------------------------------------------------------
+   11. RESPONSIVE & ACCESSIBILITY
+   ---------------------------------------------------------- */
+
+/* On phones (600px wide or less): stack the logo above the
+   menu links and reduce the card padding to save space. */
+@media (max-width: 600px) {
+  nav { flex-direction: column; gap: 14px; }
+  .card { padding: 32px 22px; }
+}
+
+/* For visitors who turned on "reduce motion" in their device
+   settings: turns off all animations and transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

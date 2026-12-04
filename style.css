@@ -1,0 +1,318 @@
+/*STYLE NG BUONG WEBSITE */
+
+/*buong page */
+body { margin: 0; background-color: black; color: white; font-family: Arial, sans-serif; }
+
+/*video sa likod at itim na harang */
+.bg-video, .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+.bg-video { object-fit: cover; z-index: -2; }
+.overlay { background-color: rgba(0, 0, 0, 0.85); z-index: -1; }
+
+/*MENU SA TAAS */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background-color: rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid #581c87;
+}
+.logo { font-size: 26px; font-weight: bold; font-style: italic; }
+.logo span { color: #9333ea; }
+.menu a { color: #d2d2d2; text-decoration: none; padding: 8px 16px; margin-left: 5px; border-radius: 8px; }
+/*pag tinapat yung mouse */
+.menu a:hover, .menu a.active { background-color: #9333ea; color: white; }
+
+/*MGA BUTTON */
+.btn {
+  display: inline-block;
+  background-color: #9333ea;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.btn:hover { background-color: black; color: #9333ea; }
+/*button na border lang */
+.btn-outline { background-color: transparent; border: 2px solid #9333ea; }
+
+/*"← Back" na link */
+.back { display: inline-block; margin: 30px 6% 0; color: #c8b4e6; text-decoration: none; }
+.back:hover { color: white; }
+
+/*para nasa gitna */
+.center { text-align: center; margin: 25px 6%; }
+
+/*mga purple na title */
+.details h3, .about h3, .anime-name a, .mail-icon { color: #9333ea; }
+
+/*mga box na madilim na may purple na border */
+.card, .char, .form-card, .contact {
+  background-color: #0f0a19;
+  border: 1px solid #581c87;
+  border-radius: 14px;
+}
+
+/*HOME PAGE */
+.home .overlay { background-color: rgba(0, 0, 0, 0.6); }
+.hero { margin: 100px 6% 0; }
+.hero h1 { font-size: 80px; margin: 0; }
+.hero h2 { font-size: 60px; margin: 0; color: #9333ea; font-style: italic; }
+.hero p { font-size: 22px; font-style: italic; color: #dcdcdc; }
+/*konting glow sa title */
+.hero h1, .hero h2 { text-shadow: 0 0 8px #9333ea; }
+
+/*POPULAR ANIME *//*edited 50px to 100px */
+.title { margin: 60px 6% 30px; padding-left: 14px; border-left: 5px solid #9333ea; font-size: 80px; text-shadow: 0 0 8px #9333ea; }
+
+
+/*4 na card sa isang row */
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; margin: 0 6% 50px; }
+.card { overflow: hidden; transition: 0.3s; }
+/*tatalbog pataas at may konting glow pag tinapat yung mouse */
+.card:hover { border-color: #9333ea; transform: translateY(-10px); box-shadow: 0 0 10px #9333ea; }
+
+
+/*lalagyan ng picture */
+.pic { height: 380px; background-color: #581c87; background-size: cover; background-position: top center; }
+
+
+/*info ng card */
+.card-info { padding: 16px; }
+.card-info h3 { margin: 0 0 4px; font-size: 15px; }
+.card-info p { margin: 0 0 14px; font-size: 13px; color: #b4b4be; }
+
+
+/*Learn More button */
+.card .btn { display: block; text-align: center; padding: 10px; font-size: 14px; border-radius: 8px; }
+
+
+
+
+/*DETAILS NG ANIME */
+.details { display: flex; gap: 50px; margin: 25px 6% 50px; }
+/*padding for whole "That Time I Got Reincarnated as a Slime" page "highlight" */
+.details { padding: 20px; border: 1px solid #4f0787; border-radius: 14px; background-color: #0d0614e0; }
+
+
+
+/*poster sa kaliwa */
+.poster { position: relative; width: 380px; height: 560px; border-radius: 14px; flex-shrink: 0; }
+
+
+/*Watch Trailer na button sa ibabaw ng poster */
+.poster .btn 
+{ position: absolute;
+  bottom: 9px;
+  right: 20px;
+  width: 250px;
+  height: 50px;
+  left: 415px;
+  border-radius: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.details h1 { font-size: 38px; margin: 0 0 10px; }
+.details p { font-size: 17px; line-height: 1.6; }
+
+
+/*kulay ginto yung rating */
+.score { color: #facc15; }
+
+/*TRAILER */
+.trailer-box {
+  position: relative;
+  display: block;
+  width: 900px;
+  height: 500px;
+  margin: 0 auto;
+  border: 2px solid #9333ea;
+  border-radius: 14px;
+  overflow: hidden;
+  color: white;
+  text-decoration: none;
+}
+/*picture na gumagalaw */
+.trailer-box .pic {
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: black;
+  animation: zoom 10s infinite;
+}
+@keyframes zoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+/*bilog na play button sa gitna */
+.play {
+  position: absolute;
+  top: 205px;
+  left: 405px;
+  width: 90px;
+  height: 90px;
+  line-height: 90px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: #9333ea;
+  font-size: 36px;
+}
+.trailer-box:hover .play { background-color: white; color: #9333ea; }
+/*text sa baba ng picture */
+.watch-text {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 16px 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+.credit { color: #aaaab4; font-size: 14px; }
+
+/*CHARACTERS */
+.anime-name { margin: 40px 6% 16px; font-size: 26px; }
+.anime-name a { text-decoration: none; }
+.anime-name a:hover { color: white; }
+/*5 na character sa isang row */
+.char-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 20px; margin: 0 6% 40px; }
+.char {
+  padding: 22px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.char:hover, .char:focus-visible {
+  border-color: #9333ea;
+  box-shadow: 0 0 10px #9333ea;
+  outline: none;
+}
+/*bilog na picture ng character */
+.avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 12px;
+  border-radius: 20%;
+  border: 3px solid #9333ea;
+  background-color: #581c87;
+  background-size: cover;
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 100px;
+}
+.image-lightbox {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  padding: 48px 16px 16px;
+  border: 1px solid #9333ea;
+  border-radius: 14px;
+  background: #0f0a19;
+}
+.image-lightbox::backdrop { background: rgba(0, 0, 0, 0.85); }
+.image-lightbox img {
+  display: block;
+  max-width: 80vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.image-lightbox form { position: absolute; top: 8px; right: 8px; }
+.image-lightbox-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #9333ea;
+  border-radius: 50%;
+  background: #0f0a19;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+.char h3 { margin: 0 0 6px; font-size: 16px; }
+.char p { margin: 0; font-size: 13px; line-height: 1.5; color: #bebec8; }
+
+/*FORM */
+.form-card { width: 500px; margin: 40px auto; padding: 30px; }
+.form-card label { display: block; margin: 16px 0 6px; }
+/*mga box na tinatypean */
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  background-color: #19122a;
+  border: 1px solid #581c87;
+  border-radius: 8px;
+  color: white;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+textarea { height: 110px; }
+/*nagiging purple pag kinlick */
+input:focus, select:focus, textarea:focus { border-color: #9333ea; outline: none; }
+.form-card .btn { width: 90%; border-radius: 8px; }
+.form-card .btn { margin-top: 20px; }
+.form-card #storage-status { min-height: 1em; color: #c084fc; }
+.saved-recommendations { margin-top: 0; }
+.saved-recommendations ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.saved-recommendations li {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #581c87;
+  border-radius: 8px;
+  color: #d7d7e1;
+  overflow-wrap: anywhere;
+}
+.saved-recommendations li strong { color: #c084fc; }
+.saved-recommendations li p { margin: 8px 0 0; line-height: 1.5; }
+.saved-recommendations .delete-recommendation {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid #9333ea;
+  border-radius: 6px;
+  background: transparent;
+  color: #d7d7e1;
+  cursor: pointer;
+}
+.saved-recommendations .delete-recommendation:hover {
+  background: #9333ea;
+  color: white;
+}
+
+
+/*CONTACT */
+.contact { width: 400px; margin: 50px auto; padding: 35px; text-align: center; }
+.mail-icon { font-size: 80px; }
+.connect h3 { font-size: 26px; }
+.socials a { display: block; margin-bottom: 12px; padding: 10px; border-radius: 8px; color: white; text-decoration: none; font-weight: bold; }
+/*YouTube */
+.yt { background-color: #dc2626; }
+/*Discord */
+.dc { background-color: #5865f2; }
+/*TikTok */
+.tt { background-color: #1e1e1e; }
+/*mga gumawa */
+.makers { margin-top: 25px; padding-top: 15px; border-top: 1px solid #581c87; }
+.makers p { color: #b4b4be; margin: 0 0 8px; }
+.makers h4 { color: #9333ea; font-size: 20px; margin: 4px 0; }
+
+/*rectangle*/
+
+/*ABOUT */
+.about { width: 600px; margin: 60px 6%; }
+.about-title { display: inline-block; font-size: 44px; margin: 0; border-bottom: 4px solid #9333ea; }
+.about p { font-size: 18px; line-height: 1.7; color: #d7d7e1; }
+.about h3 { font-size: 22px; }
+.genres li { font-size: 17px; margin-bottom: 6px; }
+.about .btn { margin: 20px 10px 0 0; }
+
+/*padding in the about page */
+.about p, .about h3, .genres li { padding-left: 14px; border-left: 4px solid #7400e1; }
+
+/*padding for whole about page "highlight" */
+div.about { padding: 20px; border: 1px solid #581c87; border-radius: 14px; background-color: #0d0614f3; }
